@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 MusikApp - Admin Panel</title>
+    <meta name="description" content="Admin panel for MusikApp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script src="starrynight.js"></script>
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/home.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </div>
+                <span>MusikApp</span>
+            </a>
+            <div class="nav-links">
+                <a href="/home.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span>Home</span>
+                </a>
+                <a href="/favorites.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                    <span>Favorites</span>
+                </a>
+                <a href="/playlists.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                    </svg>
+                    <span>Playlists</span>
+                </a>
+                <a href="/settings.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+                <a href="/admin.html" class="nav-link active admin-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span>Admin</span>
+                </a>
+            </div>
+            <div class="nav-user">
+                <span class="username">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    Hi, <strong id="display-username">Admin</strong>
+                </span>
+                <button id="logout-btn" class="btn btn-secondary btn-sm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" style="width:16px;height:16px;">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+        <div class="section-header">
+            <div class="section-title">
+                <div class="section-icon">👑</div>
+                <h1>Admin Panel</h1>
+            </div>
+            <span id="user-count" class="badge">0 users</span>
+        </div>
+
+        <!-- Users Table -->
+        <div style="overflow-x: auto;">
+            <table class="admin-table" id="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>API Key</th>
+                        <th>Favorites</th>
+                        <th>Playlists</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody">
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px;">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- User Detail Modal -->
+    <div id="user-detail-modal" class="modal-overlay">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h3 id="user-detail-title">User Details</h3>
+                <button class="modal-close" onclick="closeModal('user-detail-modal')">&times;</button>
+            </div>
+            <div id="user-detail-content">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="edit-user-modal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit User</h3>
+                <button class="modal-close" onclick="closeModal('edit-user-modal')">&times;</button>
+            </div>
+            <form id="edit-user-form">
+                <input type="hidden" id="edit-user-id">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="edit-username" placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">New Password (leave empty to keep current)</label>
+                    <input type="password" class="form-input" id="edit-password" placeholder="New password">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Role</label>
+                    <select class="form-input" id="edit-role">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    💾 Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check admin access
+        async function checkAdminAccess() {
+            const res = await fetch('/admin/check');
+            const data = await res.json();
+            if (!data.isAdmin) {
+                window.location.href = '/home.html';
+                return false;
+            }
+            return true;
+        }
+
+        async function initAdmin() {
+            const sessionOk = await checkSession();
+            if (!sessionOk) return;
+
+            const isAdmin = await checkAdminAccess();
+            if (!isAdmin) return;
+
+            setupCommonListeners();
+            loadUsers();
+
+            document.getElementById('edit-user-form').addEventListener('submit', handleEditUser);
+        }
+
+        async function loadUsers() {
+            const tbody = document.getElementById('users-tbody');
+
+            try {
+                const res = await fetch('/admin/users');
+                const data = await res.json();
+
+                document.getElementById('user-count').textContent = `${data.users.length} users`;
+
+                if (data.users.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No users found</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.users.map(user => `
+                    <tr>
+                        <td>${user.id}</td>
+                        <td><strong>${escapeHtml(user.username)}</strong></td>
+                        <td><span class="role-badge ${user.role}">${user.role}</span></td>
+                        <td class="api-key-cell" title="${user.api_key}">${user.api_key.substring(0, 20)}...</td>
+                        <td>${user.favorites_count}</td>
+                        <td>${user.playlists_count}</td>
+                        <td>${formatDate(user.created_at)}</td>
+                        <td>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-sm btn-secondary" onclick="viewUser(${user.id})">👁️</button>
+                                <button class="btn btn-sm btn-primary" onclick="editUser(${user.id}, '${escapeJs(user.username)}', '${user.role}')">✏️</button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteUser(${user.id}, '${escapeJs(user.username)}')">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Failed to load users</td></tr>';
+            }
+        }
+
+        async function viewUser(userId) {
+            const modal = document.getElementById('user-detail-modal');
+            const content = document.getElementById('user-detail-content');
+
+            modal.classList.add('active');
+            content.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+
+            try {
+                const res = await fetch(`/admin/users/${userId}`);
+                const data = await res.json();
+
+                document.getElementById('user-detail-title').textContent = `User: ${data.user.username}`;
+
+                content.innerHTML = `
+                    <div class="settings-card" style="margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 16px;">📊 User Info</h4>
+                        <div class="account-info">
+                            <div class="info-row"><span class="info-label">ID</span><span class="info-value">${data.user.id}</span></div>
+                            <div class="info-row"><span class="info-label">Username</span><span class="info-value">${escapeHtml(data.user.username)}</span></div>
+                            <div class="info-row"><span class="info-label">Role</span><span class="role-badge ${data.user.role}">${data.user.role}</span></div>
+                            <div class="info-row"><span class="info-label">API Key</span><span class="info-value" style="font-size: 0.8rem; word-break: break-all;">${data.user.api_key}</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-card" style="margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 16px;">❤️ Favorites (${data.favorites.length})</h4>
+                        ${data.favorites.length > 0 ? `
+                            <div class="playlist-select-list">
+                                ${data.favorites.slice(0, 5).map(f => `
+                                    <div class="playlist-select-item">
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="${f.cover_url || 'https://via.placeholder.com/40'}" style="width: 40px; height: 40px; border-radius: 8px;">
+                                            <div>
+                                                <div style="font-weight: 600;">${escapeHtml(f.title)}</div>
+                                                <div style="color: var(--text-muted); font-size: 0.85rem;">${escapeHtml(f.artist)}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                                ${data.favorites.length > 5 ? `<p style="color: var(--text-muted); text-align: center; margin-top: 10px;">+${data.favorites.length - 5} more</p>` : ''}
+                            </div>
+                        ` : '<p style="color: var(--text-muted);">No favorites</p>'}
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h4 style="margin-bottom: 16px;">📝 Playlists (${data.playlists.length})</h4>
+                        ${data.playlists.length > 0 ? `
+                            <div class="playlist-select-list">
+                                ${data.playlists.map(p => `
+                                    <div class="playlist-select-item">
+                                        <span>${escapeHtml(p.name)}</span>
+                                        <span style="color: var(--text-muted);">${p.song_count} songs</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : '<p style="color: var(--text-muted);">No playlists</p>'}
+                    </div>
+                `;
+            } catch (error) {
+                content.innerHTML = '<div class="empty-state">Failed to load user details</div>';
+            }
+        }
+
+        function editUser(userId, username, role) {
+            document.getElementById('edit-user-id').value = userId;
+            document.getElementById('edit-username').value = username;
+            document.getElementById('edit-password').value = '';
+            document.getElementById('edit-role').value = role;
+            document.getElementById('edit-user-modal').classList.add('active');
+        }
+
+        async function handleEditUser(e) {
+            e.preventDefault();
+
+            const userId = document.getElementById('edit-user-id').value;
+            const username = document.getElementById('edit-username').value;
+            const password = document.getElementById('edit-password').value;
+            const role = document.getElementById('edit-role').value;
+
+            const body = { username, role };
+            if (password) body.password = password;
+
+            try {
+                const res = await fetch(`/admin/users/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast('User updated! ✅', 'success');
+                    closeModal('edit-user-modal');
+                    loadUsers();
+                } else {
+                    showToast(data.error, 'error');
+                }
+            } catch (error) {
+                showToast('Failed to update user', 'error');
+            }
+        }
+
+        async function deleteUser(userId, username) {
+            if (!confirm(`Delete user "${username}"? This will also delete all their favorites and playlists.`)) return;
+
+            try {
+                const res = await fetch(`/admin/users/${userId}`, { method: 'DELETE' });
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast('User deleted! 🗑️', 'success');
+                    loadUsers();
+                } else {
+                    showToast(data.error, 'error');
+                }
+            } catch (error) {
+                showToast('Failed to delete user', 'error');
+            }
+        }
+
+        initAdmin();
+    </script>
+</body>
+
+</html>

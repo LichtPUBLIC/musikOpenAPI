@@ -1,0 +1,26 @@
+{
+    "name": "musik-app",
+    "version": "1.0.0",
+    "description": "Music web application with Deezer API integration",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "dev": "node index.js"
+    },
+    "dependencies": {
+        "axios": "^1.6.0",
+        "bcryptjs": "^2.4.3",
+        "express": "^4.18.2",
+        "express-session": "^1.17.3",
+        "mysql2": "^3.6.0",
+        "uuid": "^9.0.0"
+    },
+    "keywords": [
+        "music",
+        "deezer",
+        "express",
+        "mysql"
+    ],
+    "author": "",
+    "license": "ISC"
+}
